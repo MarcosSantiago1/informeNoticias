@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe diario · {{ fecha }}</title>
+<style>
+  body { margin: 0; background: #f3f1ec; color: #1f2328;
+         font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .hoja { max-width: 640px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { border-bottom: 3px solid #1f2328; padding-bottom: 12px; margin-bottom: 20px; }
+  .fecha { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #6b6f76; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 4px 0 0; }
+  .demo { background: #fff3c4; border: 1px solid #e0c35a; padding: 8px 12px; font-size: 14px; margin-bottom: 16px; }
+  .resumen { background: #1f2328; color: #f3f1ec; padding: 14px 16px; margin-bottom: 24px; }
+  .resumen h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; color: #e8b04a; }
+  .resumen ul { margin: 0; padding-left: 18px; }
+  .resumen li { margin: 4px 0; font-size: 15px; line-height: 1.4; }
+  .resumen .cat { color: #b9bcc2; }
+  .resumen a { color: #f3f1ec; }
+  section { background: #fff; border: 1px solid #e2ded5; padding: 14px 16px; margin-bottom: 14px; }
+  section h2 { font-family: Georgia, "Times New Roman", serif; font-size: 20px; margin: 0 0 8px; }
+  .estado { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600;
+            letter-spacing: .05em; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+  .ok { background: #e3f1e6; color: #1e6b34; }
+  .sin_novedades { background: #eceae4; color: #5b5f66; }
+  .error { background: #fbe4e1; color: #a1281b; }
+  ul.items { margin: 0; padding-left: 18px; }
+  ul.items li { margin: 6px 0; font-size: 15px; line-height: 1.45; }
+  .alta { font-weight: 600; }
+  .alta::before { content: "● "; color: #c8452f; }
+  .links { font-size: 13px; color: #6b6f76; }
+  .links a { color: #2b5797; }
+  .pie { font-size: 12px; color: #6b6f76; margin-top: 10px; }
+  .vacio { font-size: 15px; color: #5b5f66; margin: 0; }
+  section h2 .num { color: #c8452f; }
+  .sub + .sub { border-top: 1px dashed #e2ded5; margin-top: 10px; padding-top: 8px; }
+  .sub h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #5b5f66; margin: 0 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 4px 0 8px; }
+  th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid #eceae4; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #6b6f76; }
+  .dato { background: #fff; border-left: 4px solid #e8b04a; padding: 12px 16px; font-size: 15px; line-height: 1.45; }
+  .caidas { background: #fbe4e1; border: 1px solid #e5b3ab; color: #6b1c12; padding: 12px 14px;
+            margin-top: 14px; font-size: 14px; line-height: 1.45; }
+  .caidas ul { margin: 6px 0; padding-left: 18px; }
+  .caidas p { margin: 6px 0 0; font-size: 12px; }
+  body { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .hoja { overflow-wrap: anywhere; }
+  .tabla { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  td { font-variant-numeric: tabular-nums; }
+  td.n { white-space: nowrap; }
+  .links a { display: inline-block; padding: 2px 0; }
+  @media (max-width: 480px) {
+    .hoja { padding: 14px 10px 28px; }
+    h1 { font-size: 26px; }
+    .fecha { font-size: 11px; }
+    .resumen { padding: 12px; margin-bottom: 16px; }
+    .resumen li { font-size: 15px; }
+    section { padding: 12px 12px; margin-bottom: 10px; }
+    section h2 { font-size: 18px; line-height: 1.25; }
+    ul.items { padding-left: 16px; }
+    ul.items li { font-size: 15px; margin: 7px 0; }
+    table { font-size: 14px; }
+    th, td { padding: 5px 3px; }
+    th { font-size: 11px; }
+    .pie { font-size: 11px; }
+    .dato { padding: 12px; }
+  }
+  footer { font-size: 12px; color: #6b6f76; margin-top: 24px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <div class="fecha">{{ fecha }} · generado a las {{ hora }}</div>
+    <h1>Informe diario</h1>
+  </header>
+
+  {% if demo %}
+  <div class="demo">Modo demo: datos de ejemplo inventados, solo para ver el formato.</div>
+  {% endif %}
+
+  {% if destacados or caidas %}
+  <div class="resumen">
+    <h2>Lo importante hoy</h2>
+    <ul>
+      {% for categoria, it in destacados %}
+      <li><span class="cat">{{ categoria }}:</span> {{ it.texto }}</li>
+      {% endfor %}
+      {% if caidas %}
+      <li><span class="cat">Fuentes caídas:</span> {{ caidas | length }} (detalle al final del informe).</li>
+      {% endif %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% macro subseccion(s, solo) %}
+  <div class="sub">
+    {% if not solo %}<h3>{{ s.titulo }}{% if s.estado == "error" %} <span class="estado error">no se pudo consultar</span>{% endif %}</h3>{% endif %}
+    {% if s.tabla %}
+    <div class="tabla"><table>
+      <thead><tr>{% for c in s.tabla[0] %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for fila in s.tabla[1:] %}<tr>{% for c in fila %}<td{% if not loop.first and c | length < 16 %} class="n"{% endif %}>{{ c }}</td>{% endfor %}</tr>{% endfor %}
+      </tbody>
+    </table></div>
+    {% endif %}
+    {% if s.items %}
+    <ul class="items">
+      {% for it in s.items %}
+      <li class="{{ 'alta' if it.urgencia == 'alta' else '' }}">{{ it.texto }}
+        {% if it.links %}<span class="links">· {% for l in it.links %}<a href="{{ l.url }}">{{ l.fuente }}</a>{{ ", " if not loop.last }}{% endfor %}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% elif s.estado == "error" %}
+    <p class="vacio">No se pudo consultar hoy.</p>
+    {% endif %}
+    <div class="pie">
+      Fuente: {{ s.fuente or "—" }}{% if s.consultado %} · consultado {{ s.consultado.strftime("%H:%M") }}{% endif %}
+      {% if s.nota %}<br>{{ s.nota }}{% endif %}
+    </div>
+  </div>
+  {% endmacro %}
+
+  {% for b in bloques %}
+  <section>
+    <h2><span class="num">{{ b.numero }}.</span> {{ b.titulo }}</h2>
+    {% for s in b.secciones %}{{ subseccion(s, b.unica) }}{% endfor %}
+    {% if b.vacio %}<p class="vacio">{{ b.vacio }}</p>{% endif %}
+  </section>
+  {% endfor %}
+
+  {% for s in sueltas %}
+  <section>
+    <h2>{{ s.titulo }}</h2>
+    {{ subseccion(s, true) }}
+  </section>
+  {% endfor %}
+
+  {% if dato %}
+  <div class="dato">
+    <strong>Dato del día:</strong>
+    {% if dato.items %}{{ dato.items[0].texto }}
+      {% for l in dato.items[0].links %}<span class="links">· <a href="{{ l.url }}">{{ l.fuente }}</a></span>{% endfor %}
+    {% else %}{{ dato.nota or "Dato no disponible aún." }}{% endif %}
+  </div>
+  {% endif %}
+
+  {% if caidas %}
+  <div class="caidas">
+    <strong>⚠️ Secciones caídas hoy</strong>
+    <ul>
+      {% for nombre, por_que in caidas %}<li><b>{{ nombre }}</b>: {{ por_que }}.</li>{% endfor %}
+    </ul>
+    <p>Si una sigue caída varios días seguidos, probablemente la fuente cambió su dirección o su formato y hay que actualizar el código.</p>
+  </div>
+  {% endif %}
+
+  <footer>
+    Informe generado automáticamente. Los resúmenes pueden contener errores: ante algo importante,
+    abrí la fuente original.{% if version %} · Informe diario {{ version }}{% endif %}
+  </footer>
+</div>
+</body>
+</html>

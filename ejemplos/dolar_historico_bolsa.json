@@ -1,0 +1,20 @@
+[
+ {
+  "casa": "bolsa",
+  "compra": 1450.1,
+  "venta": 1469.0,
+  "fecha": "2026-11-02"
+ },
+ {
+  "casa": "bolsa",
+  "compra": 1460.1,
+  "venta": 1481.0,
+  "fecha": "2026-11-03"
+ },
+ {
+  "casa": "bolsa",
+  "compra": 1460.1,
+  "venta": 1481.0,
+  "fecha": "2026-11-04"
+ }
+]

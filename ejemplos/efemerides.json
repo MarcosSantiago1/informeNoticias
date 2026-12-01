@@ -1,0 +1,31 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la fuente real, contenido ficticio.",
+ "selected": [
+  {
+   "text": "Se inaugura un puente inventado sobre un río de ejemplo.",
+   "year": 1950,
+   "pages": [
+    {
+     "content_urls": {
+      "desktop": {
+       "page": "https://es.wikipedia.org/wiki/Ejemplo"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "text": "Se funda en Buenos Aires una biblioteca ficticia (ejemplo).",
+   "year": 1901,
+   "pages": [
+    {
+     "content_urls": {
+      "desktop": {
+       "page": "https://es.wikipedia.org/wiki/Biblioteca"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

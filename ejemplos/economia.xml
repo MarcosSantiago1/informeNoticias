@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias INVENTADAS para el modo demo. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo</title>
+  <item>
+    <title>El Merval subió 2,1% y los bonos ganaron hasta 1,5% (ejemplo)</title>
+    <description>En Wall Street, el S&amp;P 500 cerró con una baja de 0,4%.</description>
+    <link>https://example.com/eco-1</link>
+    <pubDate>Tue, 24 Nov 2026 00:30:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Desde hoy rige un aumento de 4% en el boleto de colectivo en el AMBA (ejemplo)</title>
+    <description>El boleto mínimo pasa a costar $1.000.</description>
+    <link>https://example.com/eco-2</link>
+    <pubDate>Tue, 24 Nov 2026 03:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Vence el pago del monotributo para todas las categorías (ejemplo)</title>
+    <description>El vencimiento opera este martes.</description>
+    <link>https://example.com/eco-3</link>
+    <pubDate>Mon, 23 Nov 2026 21:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Una empresa ficticia presentó su balance (ejemplo: no entra)</title>
+    <description>Nota sin relación.</description>
+    <link>https://example.com/eco-4</link>
+    <pubDate>Tue, 24 Nov 2026 02:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>La UIA informó que la actividad industrial cayó 1,2% en octubre (ejemplo)</title>
+    <description>El relevamiento de la Unión Industrial Argentina muestra caídas en metalmecánica.</description>
+    <link>https://example.com/eco-uia</link>
+    <pubDate>Tue, 24 Nov 2026 02:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

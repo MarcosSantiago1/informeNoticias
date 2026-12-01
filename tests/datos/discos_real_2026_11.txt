@@ -1,0 +1,53 @@
+=== November ===
+<!--Unsourced additions will be removed-->
+{| class="wikitable plainrowheaders"
+|+ List of albums to be released in November 2026
+| colspan="6" style="text-align:center;"|{{Monthbar|Jan=no|Feb=no|Mar=no|Apr=no|May=no|Jun=no|Nov=no|TBA=y}}
+|-
+! scope="col"| Release date
+! scope="col"| Artist
+! scope="col"| Album
+! scope="col"| Genre
+! scope="col"| Label
+! scope="col"| {{abbr|Ref.|Reference}}
+|-
+! scope="row" style="text-align: center;" | November<br>3
+| BOM ([[Miranda!]] and [[Lali Espósito|Lali]])
+| ''[[Bailar o Morir]]''
+| [[Italo disco]], [[dance-pop]], [[house music|house]]
+| [[Sony Music|Sony Argentina]]
+| 
+|-
+! scope="row" rowspan="26" style="text-align: center;" | November<br>20
+| [[Alan Vega]]
+| ''Live at Max's Kansas City''
+| 
+| [[Sacred Bones Records|Sacred Bones]]
+| <ref>{{cite web |url=https://www.thelineofbestfit.com/news/alan-vegas-live-at-maxs-kansas-city-announced-for-november-release |title=Alan Vega's ''Live at Max's Kansas City'' announced for November release |work=The Line of Best Fit |date=September 15, 2026 |access-date=September 15, 2026 |author=Sandiford, Kayla}}</ref>
+|-
+| [[Any Given Sin]]
+| ''Until We Disappear''
+| 
+| 
+| <ref>{{cite web |url=https://grande-rock.com/news/any-given-sin |title=Any Given Sin to Release New Studio Album ''Until We Disappear'' on November 20, 2026 |work=Grande Rock |date=August 6, 2026 |access-date=August 8, 2026}}</ref>
+|-
+| [[Atlas Sound]]
+| ''[[Thanatos (Atlas Sound album)|Thanatos]]''
+| 
+| [[4AD]]
+| <ref>{{cite web |url=https://pitchfork.com/story/atlas-sound-surprise-releases-first-album-in-15-years/ |title=Atlas Sound surprise releases first album in 15 years |work=Pitchfork |date=November 20, 2026 |access-date=November 22, 2026 |author=Monroe, Jazz}}</ref>
+|-
+| [[Marvin Sapp]]
+| ''[[Restoration (Marvin Sapp album)|Restoration]]''
+| [[Gospel music|Gospel]]
+| [[Roc Nation]]
+| 
+|-
+| [[Julianna Barwick]] and [[Mary Lattimore]]
+| ''Threshold (Original Motion Picture Score)''
+| 
+| Florid Recordings, Blue Pool Recordings
+| <ref>{{cite web |url=https://stereogum.com/2509737 |title=Julianna Barwick and Mary Lattimore announce new film score |work=Stereogum |date=August 28, 2026}}</ref>
+|}
+
+=== December ===

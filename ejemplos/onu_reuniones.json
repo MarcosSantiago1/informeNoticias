@@ -1,0 +1,96 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la API real, contenido ficticio.",
+ "officialMeetings": {
+  "groups": [
+   {
+    "groupNameTitle": "Security Council",
+    "sessions": [
+     {
+      "name": "Security Council",
+      "session": "",
+      "meetings": [
+       {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "locationCode": "New York",
+        "isCancelled": false,
+        "isClosed": false,
+        "startDate": "2026-11-24T10:00:00",
+        "endDate": "2026-11-24T13:00:00",
+        "timeFrom": "10:00",
+        "timeTo": "",
+        "roomName": "Security Council Chamber",
+        "meetingNumber": "<p><span class=\"x\">9999th meeting (ejemplo)</span></p>",
+        "relatedOrganizations": []
+       },
+       {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "locationCode": "New York",
+        "isCancelled": false,
+        "isClosed": true,
+        "startDate": "2026-11-24T15:00:00",
+        "endDate": "2026-11-24T18:00:00",
+        "timeFrom": "15:00",
+        "timeTo": "",
+        "roomName": "Consultations Room",
+        "meetingNumber": "<p>Consultations of the whole (ejemplo)</p>",
+        "relatedOrganizations": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "groupNameTitle": "General Assembly",
+    "sessions": [
+     {
+      "name": "General Assembly",
+      "session": "<p>Eighty-first session</p>",
+      "meetings": [
+       {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "locationCode": "New York",
+        "isCancelled": false,
+        "isClosed": false,
+        "startDate": "2026-11-24T10:00:00",
+        "endDate": "2026-11-24T13:00:00",
+        "timeFrom": "10:00",
+        "timeTo": "",
+        "roomName": "General Assembly Hall",
+        "meetingNumber": "<p>50th plenary meeting (ejemplo)</p>",
+        "relatedOrganizations": []
+       }
+      ]
+     },
+     {
+      "name": "Advisory Committee on Administrative and Budgetary Questions",
+      "session": "",
+      "meetings": [
+       {
+        "id": "00000000-0000-0000-0000-000000000004",
+        "locationCode": "New York",
+        "isCancelled": false,
+        "isClosed": true,
+        "startDate": "2026-11-24T10:00:00",
+        "endDate": "2026-11-24T13:00:00",
+        "timeFrom": "10:00",
+        "timeTo": "",
+        "roomName": "Conference Room 10",
+        "meetingNumber": "<p>Meeting</p>",
+        "relatedOrganizations": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "specialGroups": []
+ },
+ "informalMeetings": {
+  "groups": [],
+  "specialGroups": []
+ },
+ "otherMeetings": {
+  "groups": [],
+  "specialGroups": []
+ }
+}

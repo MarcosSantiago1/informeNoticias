@@ -1,0 +1,19 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la API del BCRA.",
+ "status": 200,
+ "results": [
+  {
+   "idVariable": 1,
+   "detalle": [
+    {
+     "fecha": "2026-11-19",
+     "valor": 40000
+    },
+    {
+     "fecha": "2026-11-18",
+     "valor": 40120
+    }
+   ]
+  }
+ ]
+}

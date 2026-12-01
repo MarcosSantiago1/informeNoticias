@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias INVENTADAS para el modo demo. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo agro</title>
+  <item>
+    <title>La cosecha de trigo avanza 35% y se esperan 20 millones de toneladas (ejemplo)</title>
+    <description>Los rindes en el sudeste bonaerense superan el promedio.</description>
+    <link>https://example.com/agro-1</link>
+    <pubDate>Tue, 24 Nov 2026 01:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias INVENTADAS para el modo demo. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo</title>
+  <item>
+    <title>Una empresa de ejemplo lanza un modelo de IA abierto (ejemplo)</title>
+    <description>El modelo ficticio se publica con licencia libre.</description>
+    <link>https://example.com/tec-1</link>
+    <pubDate>Tue, 24 Nov 2026 01:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Hackers acceden a datos de 2 millones de usuarios de un servicio inventado (ejemplo)</title>
+    <description>La brecha de ejemplo afecta a una app de pagos.</description>
+    <link>https://example.com/tec-2</link>
+    <pubDate>Mon, 23 Nov 2026 20:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Reseña de un auricular (ejemplo: no entra)</title>
+    <description>Sin relación con el radar.</description>
+    <link>https://example.com/tec-3</link>
+    <pubDate>Tue, 24 Nov 2026 02:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

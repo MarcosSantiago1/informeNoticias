@@ -1,0 +1,62 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la API del BCRA.",
+ "status": 200,
+ "results": [
+  {
+   "idVariable": 1,
+   "descripcion": "Reservas internacionales",
+   "categoria": "Principales Variables",
+   "periodicidad": "D",
+   "ultFechaInformada": "2026-11-19",
+   "ultValorInformado": 40000
+  },
+  {
+   "idVariable": 5,
+   "descripcion": "Tipo de cambio mayorista de referencia",
+   "categoria": "Principales Variables",
+   "periodicidad": "D",
+   "ultFechaInformada": "2026-11-23",
+   "ultValorInformado": 1400.5
+  },
+  {
+   "idVariable": 7,
+   "descripcion": "Tasa de interés BADLAR de bancos privados",
+   "categoria": "Principales Variables",
+   "periodicidad": "D",
+   "ultFechaInformada": "2026-11-20",
+   "ultValorInformado": 30.0
+  },
+  {
+   "idVariable": 44,
+   "descripcion": "Tasa de interes TAMAR de bancos privados",
+   "categoria": "Principales Variables",
+   "periodicidad": "D",
+   "ultFechaInformada": "2026-11-20",
+   "ultValorInformado": 31.25
+  },
+  {
+   "idVariable": 27,
+   "descripcion": "Inflación mensual.",
+   "categoria": "Principales Variables",
+   "periodicidad": "D",
+   "ultFechaInformada": "2026-10-31",
+   "ultValorInformado": 2.0
+  },
+  {
+   "idVariable": 15,
+   "descripcion": "Base monetaria",
+   "categoria": "Principales Variables",
+   "periodicidad": "D",
+   "ultFechaInformada": "2026-11-19",
+   "ultValorInformado": 1
+  },
+  {
+   "idVariable": 78,
+   "descripcion": "Compra de divisas del BCRA en el MLC (millones de USD)",
+   "categoria": "Principales Variables",
+   "periodicidad": "D",
+   "ultFechaInformada": "2026-11-20",
+   "ultValorInformado": 125.0
+  }
+ ]
+}

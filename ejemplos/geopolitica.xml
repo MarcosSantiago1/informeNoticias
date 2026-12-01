@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias INVENTADAS para el modo demo. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo</title>
+  <item>
+    <title>Syldavia y Borduria acuerdan un alto el fuego de 30 días (ejemplo)</title>
+    <description>La tregua de ejemplo empieza el jueves.</description>
+    <link>https://example.com/geo-1</link>
+    <pubDate>Tue, 24 Nov 2026 04:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>La cumbre del G20 de ejemplo cierra con una declaración sobre aranceles (ejemplo)</title>
+    <description>Los líderes ficticios firmaron un texto de 12 puntos.</description>
+    <link>https://example.com/geo-2</link>
+    <pubDate>Mon, 23 Nov 2026 22:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Un festival de cine premió a una película (ejemplo: no entra)</title>
+    <description>Sin relación.</description>
+    <link>https://example.com/geo-3</link>
+    <pubDate>Tue, 24 Nov 2026 02:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

@@ -1,0 +1,14 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la API real, contenido ficticio.",
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 1,
+    "ns": 0,
+    "title": "2026 Freedonian presidential election",
+    "extract": "Presidential elections were held in Freedonia on 23 November 2026. Opposition candidate Rufus T. Firefly won with 54.2% of the vote, defeating incumbent Ambassador Trentino (41.8%). Turnout was 67%."
+   }
+  ]
+ }
+}

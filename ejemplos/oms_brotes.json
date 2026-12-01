@@ -1,0 +1,17 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la API real, contenido ficticio.",
+ "value": [
+  {
+   "Title": "Fiebre ficticia – Syldavia (ejemplo)",
+   "PublicationDateAndTime": "2026-11-23T18:00:00Z",
+   "UrlName": "2026-DON000",
+   "Summary": "<p>Entre el 1 y el 20 de noviembre de 2026 se notificaron 42 casos de una enfermedad inventada para el demo, 3 de ellos fatales. La OMS evalúa el riesgo regional como bajo.</p>"
+  },
+  {
+   "Title": "Parte viejo que no tiene que aparecer (ejemplo)",
+   "PublicationDateAndTime": "2026-11-10T18:00:00Z",
+   "UrlName": "2026-DON001",
+   "Summary": "Viejo."
+  }
+ ]
+}

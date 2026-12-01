@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias INVENTADAS para el modo demo. Sin pubDate a propósito, para que
+     siempre entren en la ventana de 24 horas. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo</title>
+  <item>
+    <title>Corte total en la Avenida 9 de Julio por una manifestación (ejemplo)</title>
+    <description>Una movilización ocupa los carriles centrales desde las 10. Recomiendan evitar la zona.</description>
+    <link>https://example.com/corte-9-de-julio</link>
+  </item>
+  <item>
+    <title>Corte total en Av. 9 de Julio por manifestación: cómo desviar (ejemplo)</title>
+    <description>Desvíos sugeridos por Bernardo de Irigoyen y Tacuarí.</description>
+    <link>https://example.com/corte-9-de-julio-desvios</link>
+  </item>
+  <item>
+    <title>La línea B del subte funciona con demoras por un problema técnico (ejemplo)</title>
+    <description>La empresa informó que el servicio se normalizará durante la mañana.</description>
+    <link>https://example.com/linea-b-demoras</link>
+  </item>
+  <item>
+    <title>Paro de residentes en hospitales porteños: atienden solo guardias (ejemplo)</title>
+    <description>La medida dura 24 horas y afecta consultorios externos.</description>
+    <link>https://example.com/paro-residentes</link>
+  </item>
+  <item>
+    <title>El SMN emitió una alerta amarilla por tormentas para el AMBA (ejemplo)</title>
+    <description>Se esperan lluvias intensas y ráfagas desde la tarde.</description>
+    <link>https://example.com/alerta-amarilla</link>
+  </item>
+  <item>
+    <title>Un club de barrio festeja sus 100 años (ejemplo)</title>
+    <description>Noticia que no matchea ninguna categoría y no debería aparecer.</description>
+    <link>https://example.com/club-100</link>
+  </item>
+</channel>
+</rss>

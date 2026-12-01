@@ -1,0 +1,7 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la API real, contenido ficticio.",
+ "id": "00000000-0000-0000-0000-000000000001",
+ "agenda": {
+  "en": "<p class=\"indent0\"><i class=\"fa fa-caret-right\" aria-hidden=\"true\"></i> Adoption of the agenda</p><p class=\"indent0\"><i class=\"fa fa-caret-right\" aria-hidden=\"true\"></i> Maintenance of international peace and security</p><p class='indent1'><i class=\"fa fa-circle\" aria-hidden=\"true\"></i> Example topic for the demo -&nbsp;<a href='https://docs.un.org/en/S/2026/0000?direct=true' target='_blank'>S/2026/0000</a></p>"
+ }
+}

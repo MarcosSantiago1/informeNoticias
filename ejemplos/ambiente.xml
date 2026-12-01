@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias ambientales INVENTADAS para el modo demo. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo</title>
+  <item>
+    <title>Récord de temperatura del mar en el Atlántico Sur: 1,2 °C sobre el promedio (ejemplo)</title>
+    <description>Un informe de ejemplo registra la anomalía más alta desde que hay mediciones.</description>
+    <link>https://example.com/ambiente-1</link>
+    <pubDate>Tue, 24 Nov 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Acuerdo regional para proteger 30% de un humedal ficticio (ejemplo)</title>
+    <description>Cinco países de ejemplo firmaron el compromiso.</description>
+    <link>https://example.com/ambiente-2</link>
+    <pubDate>Mon, 23 Nov 2026 20:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Noticia vieja que no tiene que aparecer (ejemplo)</title>
+    <description>Tiene más de 24 horas.</description>
+    <link>https://example.com/ambiente-vieja</link>
+    <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

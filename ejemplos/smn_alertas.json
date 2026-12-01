@@ -1,0 +1,70 @@
+{
+ "_aviso": "Datos INVENTADOS para el modo demo. Misma estructura que la API real, contenido ficticio.",
+ "area_id": 762,
+ "updated": "2026-11-24T05:30:00-03:00",
+ "warnings": [
+  {
+   "date": "2026-11-24",
+   "max_level": 3,
+   "events": [
+    {
+     "id": 41,
+     "max_level": 3,
+     "levels": {
+      "early_morning": null,
+      "morning": 1,
+      "afternoon": 3,
+      "night": 3
+     }
+    },
+    {
+     "id": 37,
+     "max_level": 1,
+     "levels": {
+      "early_morning": null,
+      "morning": 1,
+      "afternoon": 1,
+      "night": 1
+     }
+    },
+    {
+     "id": 39,
+     "max_level": 2,
+     "levels": {
+      "early_morning": null,
+      "morning": 1,
+      "afternoon": 2,
+      "night": 1
+     }
+    },
+    {
+     "id": 40,
+     "max_level": 1,
+     "levels": {
+      "early_morning": null,
+      "morning": 1,
+      "afternoon": 1,
+      "night": 1
+     }
+    }
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "max_level": 1,
+   "events": [
+    {
+     "id": 41,
+     "max_level": 1,
+     "levels": {
+      "early_morning": 1,
+      "morning": 1,
+      "afternoon": 1,
+      "night": 1
+     }
+    }
+   ]
+  }
+ ],
+ "reports": []
+}

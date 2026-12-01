@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alertas INVENTADAS para el modo demo, con la misma estructura que el RSS de GDACS. -->
+<rss version="2.0" xmlns:gdacs="http://www.gdacs.org">
+  <channel>
+    <title>GDACS RSS information (ejemplo)</title>
+    <item>
+      <title>Red alert for tropical cyclone EJEMPLO-26 (ejemplo)</title>
+      <link>http://www.gdacs.org/report.aspx?eventtype=TC&amp;eventid=0000001</link>
+      <pubDate>Tue, 24 Nov 2026 03:00:00 GMT</pubDate>
+      <gdacs:datemodified>Tue, 24 Nov 2026 06:00:00 GMT</gdacs:datemodified>
+      <gdacs:eventtype>TC</gdacs:eventtype>
+      <gdacs:alertlevel>Red</gdacs:alertlevel>
+      <gdacs:eventname>EJEMPLO-26</gdacs:eventname>
+      <gdacs:severity unit="km/h" value="230">Tropical Cyclone (maximum wind speed of 230 km/h)</gdacs:severity>
+      <gdacs:country>Isla Ejemplo</gdacs:country>
+    </item>
+    <item>
+      <title>Orange earthquake alert (Magnitude 6.9M) in Syldavia (ejemplo)</title>
+      <link>http://www.gdacs.org/report.aspx?eventtype=EQ&amp;eventid=0000002</link>
+      <pubDate>Mon, 23 Nov 2026 22:10:00 GMT</pubDate>
+      <gdacs:datemodified>Mon, 23 Nov 2026 23:00:00 GMT</gdacs:datemodified>
+      <gdacs:eventtype>EQ</gdacs:eventtype>
+      <gdacs:alertlevel>Orange</gdacs:alertlevel>
+      <gdacs:eventname />
+      <gdacs:severity unit="M" value="6.9">Magnitude 6.9M, Depth:15km</gdacs:severity>
+      <gdacs:country>Syldavia</gdacs:country>
+    </item>
+    <item>
+      <title>Drought is on going in Borduria (ejemplo: se ignora, es un evento largo)</title>
+      <link>http://www.gdacs.org/report.aspx?eventtype=DR&amp;eventid=0000003</link>
+      <pubDate>Fri, 03 Jul 2026 12:57:44 GMT</pubDate>
+      <gdacs:datemodified>Tue, 24 Nov 2026 05:57:22 GMT</gdacs:datemodified>
+      <gdacs:eventtype>DR</gdacs:eventtype>
+      <gdacs:alertlevel>Orange</gdacs:alertlevel>
+      <gdacs:country>Borduria</gdacs:country>
+    </item>
+    <item>
+      <title>Green earthquake (Magnitude 5.1M) (ejemplo: se ignora, alerta verde)</title>
+      <link>http://www.gdacs.org/report.aspx?eventtype=EQ&amp;eventid=0000004</link>
+      <pubDate>Tue, 24 Nov 2026 04:00:00 GMT</pubDate>
+      <gdacs:eventtype>EQ</gdacs:eventtype>
+      <gdacs:alertlevel>Green</gdacs:alertlevel>
+      <gdacs:country>Ruritania</gdacs:country>
+    </item>
+  </channel>
+</rss>

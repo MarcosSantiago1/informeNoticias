@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias INVENTADAS para el modo demo. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo</title>
+  <item>
+    <title>Diputados sesiona hoy para debatir una ley de ejemplo (ejemplo)</title>
+    <description>La sesión especial en el recinto está convocada para las 12.</description>
+    <link>https://example.com/congreso-1</link>
+    <pubDate>Tue, 24 Nov 2026 01:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>El Senado tratará en comisión un proyecto inventado (ejemplo)</title>
+    <description>La comisión de Presupuesto se reúne a las 14.</description>
+    <link>https://example.com/congreso-2</link>
+    <pubDate>Mon, 23 Nov 2026 22:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Un gobernador inauguró una obra (ejemplo: no es del Congreso)</title>
+    <description>Nota sin relación con la actividad legislativa.</description>
+    <link>https://example.com/otra</link>
+    <pubDate>Tue, 24 Nov 2026 03:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

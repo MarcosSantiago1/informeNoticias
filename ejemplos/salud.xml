@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Noticias INVENTADAS para el modo demo. -->
+<rss version="2.0">
+<channel>
+  <title>Ejemplo</title>
+  <item>
+    <title>La OPS emite una alerta epidemiológica por un virus ficticio en las Américas (ejemplo)</title>
+    <description>Recomienda reforzar la vigilancia en 5 países de ejemplo.</description>
+    <link>https://example.com/salud-1</link>
+    <pubDate>Tue, 24 Nov 2026 02:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Nota vieja de la OPS que no tiene que aparecer (ejemplo)</title>
+    <description>Más de 36 horas.</description>
+    <link>https://example.com/salud-vieja</link>
+    <pubDate>Thu, 19 Nov 2026 12:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>
