@@ -1,6 +1,7 @@
 # Informe diario de Buenos Aires
 
-Genera cada mañana un informe en HTML y lo manda por mail. Tiene 9 secciones fijas, en este orden:
+<!-- v16: también por Telegram y WhatsApp -->
+Genera cada mañana un informe en HTML y lo manda por mail (y, si querés, por Telegram o WhatsApp). Tiene 9 secciones fijas, en este orden:
 
 1. **Clima y logística urbana (CABA)**: pronóstico, alertas del SMN, cortes, transporte, precios y
    vencimientos de hoy. Si no hay problemas de transporte: "Transporte operando con normalidad".
@@ -133,6 +134,11 @@ python main.py --sin-envio
 ## Ponerlo a correr solo (GitHub Actions)
 
 1. Creá un repositorio **privado** en GitHub y subí esta carpeta.
+   <!-- v16: aviso sobre .github -->
+   Ojo: la carpeta `.github` (que tiene la programación diaria) empieza con punto y en Mac queda
+   oculta, así que al arrastrar desde la web puede no subirse. Mostrá los ocultos con
+   Cmd + Shift + punto, o creá el archivo a mano con *Add file → Create new file* y el nombre
+   `.github/workflows/informe.yml`.
 2. Sacá una clave gratuita de Gemini en Google AI Studio.
 3. Para el mail con Gmail: activá la verificación en dos pasos y creá una
    "contraseña de aplicación".
@@ -148,6 +154,35 @@ python main.py --sin-envio
 Corre todos los días a las 6:40 (hora de Buenos Aires). Para cambiarlo, editá el `cron`
 en `.github/workflows/informe.yml` (está en UTC: sumale 3 horas a la hora que quieras).
 Cada corrida guarda el HTML como artefacto durante 14 días.
+
+<!-- v16: sección nueva -->
+## Recibir el informe por Telegram (opcional, recomendado)
+
+Usa un bot tuyo con la API oficial y gratuita de Telegram (https://core.telegram.org/bots/api):
+no pasa por servicios de terceros y no comparte tu número. Te llega:
+- el informe en texto, completo, en varios mensajes numerados (1/4, 2/4...), con negritas y links;
+- al final, el informe en HTML como archivo: lo tocás y se abre con el mismo diseño que el mail.
+
+Para que llegue solo el resumen corto, poné `TELEGRAM_TEXTO = "resumen"` en `config.py`; para que llegue
+solo el archivo, `TELEGRAM_TEXTO = ""`. Para no mandar el archivo, `TELEGRAM_ARCHIVO = False`.
+
+1. En Telegram, buscá a **@BotFather** (el bot oficial para crear bots) y mandale `/newbot`.
+   Te pide un nombre (por ejemplo "Mi informe diario") y un usuario que termine en `bot`.
+   Al final te da un **token** (una clave larga con dos puntos en el medio).
+2. Abrí el chat con tu bot nuevo y mandale cualquier mensaje, por ejemplo `/start`. Sin esto, el bot
+   no tiene permiso para escribirte.
+3. Para saber tu número de chat, abrí en el navegador
+   `https://api.telegram.org/bot<TOKEN>/getUpdates` (con tu token en lugar de `<TOKEN>`) y buscá
+   `"chat":{"id":` seguido de un número. Si no aparece nada, mandale otro mensaje al bot y recargá.
+4. En el repo, cargá dos secretos (*Settings → Secrets and variables → Actions*):
+   - `TELEGRAM_TOKEN`: el token de BotFather
+   - `TELEGRAM_CHAT_ID`: el número de chat
+5. Probalo con *Run workflow*.
+
+Si cargás solo el token y corrés el informe, el registro del workflow te dice qué número de chat cargar
+(sirve si le escribiste al bot en las últimas 24 horas). El token es la llave del bot: no lo
+compartas. Si algún día se filtra, BotFather lo cambia con `/revoke`. Si Telegram falla, el mail y
+el WhatsApp salen igual.
 
 <!-- v14: sección nueva -->
 <!-- v15: ahora llega el informe completo, no solo el resumen -->
