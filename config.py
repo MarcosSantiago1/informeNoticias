@@ -20,10 +20,15 @@ PAUSA_ENTRE_LLAMADAS = 6  # segundos, para no pasarse del límite por minuto del
 # Feeds RSS. Los de Clarín están verificados; los comentados son candidatos
 # que tenés que confirmar abriendo la URL en el navegador antes de activarlos.
 # Versión del proyecto: se muestra al pie del informe y en el nombre del zip.
-VERSION = "v15"  # v15: informe completo por WhatsApp
+VERSION = "v16"  # v16: informe por Telegram
 
 # v15: True = el informe entero por WhatsApp, en varios mensajes; False = solo un resumen corto.
 WHATSAPP_COMPLETO = True
+
+# v16: Telegram (se activa con los secretos TELEGRAM_TOKEN y TELEGRAM_CHAT_ID).
+# Texto: "completo" (todo el informe en varios mensajes), "resumen" (un mensaje corto) o "" (sin texto).
+TELEGRAM_TEXTO = "completo"
+TELEGRAM_ARCHIVO = True  # además, el informe en HTML como archivo, para verlo con el diseño del mail
 
 FEEDS = {
     "Clarín (último momento)": "https://www.clarin.com/rss/lo-ultimo/",
