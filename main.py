@@ -4,7 +4,7 @@ Uso:
     python main.py                 # informe real (envía mail si está configurado)
     python main.py --demo          # datos de ejemplo, sin red, para ver el formato
     python main.py --sin-modelo    # sin resumen automático: titulares agrupados
-    python main.py --sin-envio     # genera el HTML pero no manda mail ni WhatsApp (v14)
+    python main.py --sin-envio     # genera el HTML pero no manda mail, WhatsApp ni Telegram (v16)
 """
 
 import argparse
@@ -15,7 +15,7 @@ from typing import Callable
 from zoneinfo import ZoneInfo
 
 import config
-from informe import enviar, red, render, whatsapp  # v14: suma whatsapp
+from informe import enviar, red, render, telegram, whatsapp  # v14: suma whatsapp; v16: suma telegram
 from informe.fuentes import (alertastransito, ambiente, boletin, clima, congreso, discos, dolar, economia_real,
                              efemeride, elecciones, geopolitica, granos, mercados, noticias, onu,
                              referencia, salud, tecnologia)
@@ -148,6 +148,23 @@ def main() -> None:
             print(f"WhatsApp enviado ({len(mensajes)} mensajes).")
         except Exception as e:
             print(f"No se pudo mandar el WhatsApp: {e}")
+
+    # v16: Telegram. Manda el texto (completo o resumen, según config) y el HTML como archivo.
+    textos_tg = telegram.mensajes(secciones, ahora, config.TELEGRAM_TEXTO, version=config.VERSION)
+    (salida / f"telegram-{ahora:%Y-%m-%d}{'-demo' if args.demo else ''}.txt").write_text(
+        "\n\n---------\n\n".join(textos_tg), encoding="utf-8")
+    if enviar_ahora and telegram.configurado():
+        adjunto = ((html, archivo.name, f"Informe diario · {render.fecha_larga(ahora)}. "
+                    "Abrilo para verlo con el diseño completo.") if config.TELEGRAM_ARCHIVO else None)
+        try:
+            telegram.enviar_todo(textos_tg, adjunto)
+            print(f"Telegram enviado ({len(textos_tg)} mensajes{' y el archivo' if adjunto else ''}).")
+        except Exception as e:
+            print(f"No se pudo mandar por Telegram: {e}")
+    elif enviar_ahora:
+        ayuda = telegram.ayuda_chat_id()  # solo si está el token pero falta el número de chat
+        if ayuda:
+            print(ayuda)
 
     if error_mail:  # v14: el workflow sigue marcando error si el mail falló
         raise SystemExit(f"No se pudo mandar el mail: {describir(error_mail)}")
