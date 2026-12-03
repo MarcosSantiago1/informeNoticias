@@ -1,0 +1,54 @@
+name: Informe diario
+
+on:
+  schedule:
+    # GitHub usa hora UTC. 9:40 UTC = 6:40 en Buenos Aires (UTC-3).
+    # Evitá la hora en punto: a esa hora GitHub suele demorar los workflows programados.
+    - cron: "40 9 * * *"
+  workflow_dispatch: {}  # botón "Run workflow" para correrlo a mano
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m unittest discover tests
+
+      # Datos de referencia: recupera los últimos valores guardados y, al terminar, guarda los nuevos.
+      - name: Recuperar datos de referencia
+        uses: actions/cache@v4
+        with:
+          path: datos/
+          key: referencia-${{ github.run_id }}
+          restore-keys: referencia-
+
+      - name: Generar informe
+        run: python main.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          INFORME_CONTACTO: ${{ secrets.INFORME_CONTACTO }}
+          # v14: resumen por WhatsApp con CallMeBot (opcional; ver informe/whatsapp.py)
+          WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+
+      - name: Guardar el HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe
+          path: salida/
+          retention-days: 14
