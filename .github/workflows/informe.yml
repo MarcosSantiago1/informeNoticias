@@ -41,10 +41,12 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           INFORME_CONTACTO: ${{ secrets.INFORME_CONTACTO }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           # v14: resumen por WhatsApp con CallMeBot (opcional; ver informe/whatsapp.py)
           WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
-
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          
       - name: Guardar el HTML
         if: always()
         uses: actions/upload-artifact@v4
