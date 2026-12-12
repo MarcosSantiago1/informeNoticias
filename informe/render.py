@@ -33,6 +33,8 @@ def motivo(texto: str) -> str:
         return "la dirección (endpoint) cambió o ya no existe"
     if re.search(r"\b(401|403)\b", t):
         return "la fuente bloqueó el acceso"
+    if re.search(r"\b429\b|Too Many Requests", t):  # v17
+        return "la fuente frenó las consultas (demasiados pedidos seguidos)"
     if re.search(r"\b5\d\d\b", t):
         return "el servidor de la fuente tuvo un error"
     if re.search(r"Timeout|ConnectionError|ConnectTimeout|ReadTimeout", t):
