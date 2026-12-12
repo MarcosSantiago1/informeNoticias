@@ -20,7 +20,7 @@ PAUSA_ENTRE_LLAMADAS = 6  # segundos, para no pasarse del límite por minuto del
 # Feeds RSS. Los de Clarín están verificados; los comentados son candidatos
 # que tenés que confirmar abriendo la URL en el navegador antes de activarlos.
 # Versión del proyecto: se muestra al pie del informe y en el nombre del zip.
-VERSION = "v16"  # v16: informe por Telegram
+VERSION = "v17"  # v17: noticias sin ediciones extranjeras y filtros locales más estrictos
 
 # v15: True = el informe entero por WhatsApp, en varios mensajes; False = solo un resumen corto.
 WHATSAPP_COMPLETO = True
@@ -89,6 +89,18 @@ FEEDS_GEOPOLITICA = {
     "Infobae": "https://www.infobae.com/arc/outboundfeeds/rss/",
 }
 
+# v17: ediciones de otros países de medios argentinos. Infobae mezcla en su RSS general (y en el de
+# política o economía) notas de sus ediciones de México, Colombia, Perú, Centroamérica, etc.; se
+# reconocen por la primera carpeta de la dirección (infobae.com/mexico/...) y se descartan en todas
+# las secciones. Las noticias internacionales de Infobae (infobae.com/america/...) se mantienen.
+EDICIONES_EXTRANJERAS = {
+    "infobae.com": [
+        "mexico", "colombia", "peru", "venezuela", "chile", "uruguay", "paraguay", "bolivia", "ecuador",
+        "panama", "costa-rica", "nicaragua", "honduras", "el-salvador", "guatemala",
+        "republica-dominicana", "cuba", "puerto-rico", "espana", "estados-unidos",
+    ],
+}
+
 # Datos de referencia (inflación, canastas, salario mínimo...): el último valor de cada uno se guarda
 # acá y se repite hasta que sale uno nuevo. En GitHub Actions se conserva entre corridas con el caché.
 ARCHIVO_REFERENCIA = "datos/referencia.json"
@@ -119,15 +131,33 @@ CATEGORIAS = {
     ],
 }
 
-# Además de una palabra de su categoría, la noticia tiene que nombrar un lugar del AMBA o una vía.
+# Además de una palabra de su categoría, la noticia tiene que cumplir su requisito.
+# v17: lugares del AMBA, compartidos por varias categorías.
+LUGARES_AMBA = [
+    "caba", "ciudad de buenos aires", "buenos aires", "portena", "porteno", "amba", "conurbano",
+    "microcentro", "gran buenos aires", "bonaerense",
+]
 REQUISITOS_CATEGORIA = {
-    "Cortes y tránsito": [
-        "caba", "ciudad de buenos aires", "portena", "porteno", "amba", "conurbano", "microcentro",
+    # Un lugar del AMBA o una vía.
+    "Cortes y tránsito": LUGARES_AMBA + [
         "avenida", "autopista", "calle", "general paz", "panamericana", "acceso oeste",
         "acceso norte", "riccheri", "lugones", "cantilo", "dellepiane", "perito moreno",
         "9 de julio", "25 de mayo", "illia", "puente pueyrredon", "puente la noria", "obelisco",
         "plaza de mayo", "congreso", "corrientes", "rivadavia", "santa fe", "callao", "cabildo",
         "libertador", "juan b justo", "retiro", "palermo",
+    ],
+    # v17: un medio de transporte. "Sarmiento", "Mitre" o "tarifa" solos traían notas de cultura
+    # o de tarifas de luz.
+    "Transporte público": [
+        "subte", "tren", "ferrocarril", "colectivo", "premetro", "boleto", "pasaje",
+        "transporte publico", "emova",
+    ],  # se comparan como comienzo de palabra: "tren" vale para "trenes", "pasaje" para "pasajeros"
+    # v17: el AMBA o el SMN. "Alerta" o "emergencia" solas traían alertas de celulares o de otros países.
+    "Clima y emergencias": LUGARES_AMBA + ["smn", "servicio meteorologico", "meteorolog"],
+    # v17: una palabra de salud. "Guardia" o "residentes" solas traían notas de política.
+    "Salud y hospitales": [
+        "hospital", "salud", "medic", "paciente", "sanitari", "clinica", "enfermedad", "virus",
+        "infeccion", "contagio", "internad", "anmat", "epidemiolog", "vacun",
     ],
 }
 # Noticias que se descartan aunque coincidan (falsos positivos conocidos).
@@ -137,6 +167,11 @@ EXCLUSIONES_CATEGORIA = {
         "corte de agua", "cortes de agua", "corte de pelo", "corte de carne", "cortes de carne",
         "transito intestinal", "en transito",
     ],
+    # v17
+    "Transporte público": ["tarifa de luz", "tarifas de luz", "tarifa electric", "tarifas electric",
+                           "tarifa de gas", "tarifas de gas", "tren de vida", "tren inferior"],
+    "Clima y emergencias": ["alerta sanitaria", "emergencia economica", "emergencia en discapacidad",
+                            "emergencia alimentaria", "emergencia ferroviaria"],
 }
 
 # Umbral para considerar dos titulares como la misma noticia (0 a 1).

@@ -219,6 +219,13 @@ Para más noticias, agregá feeds en `config.FEEDS` o categorías en `config.CAT
 
 ## Cosas a tener en cuenta
 
+<!-- v17: nota nueva -->
+- Infobae mezcla en sus RSS notas de sus ediciones de otros países (México, Colombia, Perú,
+  Centroamérica). Se descartan por la dirección de la nota (`infobae.com/mexico/...`); la lista de
+  países está en `config.EDICIONES_EXTRANJERAS`. Si se cuela otra edición, agregala ahí.
+- Desde los servidores de GitHub, tres fuentes rechazan las consultas: las alertas del SMN (401),
+  AlertasTransito (429) y la Bolsa de Cereales (403). Esas partes salen en el cartel de caídas.
+
 - La API del Journal de la ONU es la que usa su propia web, pero no está documentada: si cambia,
   la sección de la ONU sale como "no se pudo consultar". Los temas salen en inglés.
 - Elecciones y discos dependen de que los editores de Wikipedia actualicen las páginas. Si a la
