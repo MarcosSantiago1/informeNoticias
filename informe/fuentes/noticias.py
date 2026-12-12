@@ -6,6 +6,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse  # v17: para reconocer las ediciones extranjeras
 from zoneinfo import ZoneInfo
 
 import config
@@ -27,14 +28,26 @@ def _fecha(texto: str | None) -> datetime | None:
         return None
 
 
+def edicion_extranjera(link: str) -> bool:
+    """v17: True si la nota es de la edición de otro país de un medio argentino
+    (p. ej. infobae.com/mexico/...). Ver config.EDICIONES_EXTRANJERAS."""
+    partes = urlparse(link)
+    dominio = partes.netloc.lower().removeprefix("www.")
+    primera = partes.path.strip("/").split("/")[0].lower()
+    return primera in getattr(config, "EDICIONES_EXTRANJERAS", {}).get(dominio, ())
+
+
 def leer_feed(nombre: str, url: str) -> list[dict]:
     raiz = ET.fromstring(red.get_texto(url).encode("utf-8"))
     salida = []
     for it in raiz.iter("item"):
+        link = (it.findtext("link") or "").strip()
+        if edicion_extranjera(link):  # v17: afuera las notas de las ediciones de otros países
+            continue
         salida.append({
             "titulo": _limpiar_html(it.findtext("title")),
             "bajada": _limpiar_html(it.findtext("description"))[:400],
-            "link": (it.findtext("link") or "").strip(),
+            "link": link,
             "fuente": nombre,
             "fecha": _fecha(it.findtext("pubDate")),
         })
