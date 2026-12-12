@@ -929,3 +929,245 @@ class TestWhatsappCompleto(unittest.TestCase):
 
     def test_completo_por_defecto(self):
         self.assertTrue(config.WHATSAPP_COMPLETO)
+
+
+# v16: tests del informe por Telegram.
+class TestTelegram(unittest.TestCase):
+    AHORA = datetime(2026, 12, 2, 6, 40, tzinfo=timezone.utc)
+    ENTORNO = {"TELEGRAM_TOKEN": "123456:SECRETO-del-bot", "TELEGRAM_CHAT_ID": "987654321"}
+
+    @staticmethod
+    def respuesta(codigo=200, datos=None):
+        from unittest import mock
+        datos = {"ok": True, "result": {}} if datos is None else datos
+        return mock.Mock(status_code=codigo, json=lambda: datos, text=json.dumps(datos))
+
+    @staticmethod
+    def balanceado(texto):
+        from html.parser import HTMLParser
+
+        class Revisor(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.pila, self.mal = [], False
+
+            def handle_starttag(self, tag, attrs):
+                self.mal |= tag not in ("b", "i", "a")
+                self.pila.append(tag)
+
+            def handle_endtag(self, tag):
+                self.mal |= not self.pila or self.pila.pop() != tag
+
+        r = Revisor()
+        r.feed(texto)
+        r.close()
+        return not r.mal and not r.pila
+
+    def test_escapa_los_datos(self):
+        from informe import telegram
+        from informe.modelo import Link
+        secciones = [Seccion("Nuevos discos", "ok", [Item("A&B – «<Disco>»", [Link("Wiki", "https://x.org/?a=1&b=2")])])]
+        texto = telegram.mensajes(secciones, self.AHORA, "completo")[0]
+        self.assertIn("• A&amp;B – «&lt;Disco&gt;»", texto)
+        self.assertIn('↳ <a href="https://x.org/?a=1&amp;b=2">Wiki</a>', texto)
+        self.assertIn("<b>9. Nuevos discos</b>", texto)
+        self.assertTrue(self.balanceado(texto))
+
+    def test_partido_respeta_tope_y_etiquetas(self):
+        from informe import mensajeria
+        secciones = [Seccion("Sección suelta", "ok", [Item(f"Noticia {n} " + "con <signos> & texto " * 15)
+                                                       for n in range(20)])]
+        mensajes = mensajeria.completo(secciones, self.AHORA, maximo=900, formato=mensajeria.TELEGRAM)
+        self.assertGreater(len(mensajes), 3)
+        for n, m in enumerate(mensajes, 1):
+            self.assertTrue(m.startswith(f"({n}/{len(mensajes)})\n"))
+            self.assertLessEqual(len(m), 900)
+            self.assertTrue(self.balanceado(m))
+
+    def test_modos(self):
+        from informe import telegram
+        secciones = [Seccion("Dólar", "ok", tabla=[["Tipo", "Compra", "Venta"], ["Blue", "$1", "$2"]])]
+        resumen = telegram.mensajes(secciones, self.AHORA, "resumen", version="v16")
+        self.assertEqual(len(resumen), 1)
+        self.assertIn("<b>Dólar (venta):</b> Blue $2", resumen[0])
+        self.assertTrue(resumen[0].endswith("<i>v16</i>"))
+        self.assertEqual(telegram.mensajes(secciones, self.AHORA, ""), [])
+        self.assertEqual(config.TELEGRAM_TEXTO, "completo")
+        self.assertTrue(config.TELEGRAM_ARCHIVO)
+
+    def test_enviar_texto(self):
+        import os
+        from unittest import mock
+        from informe import telegram
+        with mock.patch.dict(os.environ, self.ENTORNO), \
+                mock.patch("informe.telegram.requests.post", return_value=self.respuesta()) as post:
+            telegram.enviar_texto("<b>hola</b>")
+        self.assertEqual(post.call_args.args[0], "https://api.telegram.org/bot123456:SECRETO-del-bot/sendMessage")
+        self.assertEqual(post.call_args.kwargs["json"], {
+            "chat_id": "987654321", "text": "<b>hola</b>", "parse_mode": "HTML",
+            "link_preview_options": {"is_disabled": True}})
+
+    def test_si_no_entiende_el_formato_manda_texto_plano(self):
+        import os
+        from unittest import mock
+        from informe import telegram
+        mal = self.respuesta(400, {"ok": False, "error_code": 400,
+                                   "description": "Bad Request: can't parse entities: unexpected end tag"})
+        with mock.patch.dict(os.environ, self.ENTORNO), \
+                mock.patch("informe.telegram.requests.post", side_effect=[mal, self.respuesta()]) as post:
+            telegram.enviar_texto('<b>A &amp; B</b>\n   ↳ <a href="https://x.org/?a=1&amp;b=2">Wiki</a>')
+        segundo = post.call_args_list[1].kwargs["json"]
+        self.assertNotIn("parse_mode", segundo)
+        self.assertEqual(segundo["text"], "A & B\n   ↳ Wiki: https://x.org/?a=1&b=2")
+
+    def test_espera_si_telegram_lo_pide(self):
+        import os
+        from unittest import mock
+        from informe import telegram
+        lleno = self.respuesta(429, {"ok": False, "error_code": 429, "description": "Too Many Requests",
+                                     "parameters": {"retry_after": 2}})
+        with mock.patch.dict(os.environ, self.ENTORNO), \
+                mock.patch("informe.telegram.requests.post", side_effect=[lleno, self.respuesta()]) as post, \
+                mock.patch("informe.telegram.time.sleep") as pausa:
+            telegram.enviar_texto("hola")
+        pausa.assert_called_once_with(2)
+        self.assertEqual(post.call_count, 2)
+
+    def test_errores_no_muestran_el_token(self):
+        import os
+        import requests
+        from unittest import mock
+        from informe import telegram
+        caida = requests.ConnectionError("HTTPSConnectionPool url: /bot123456:SECRETO-del-bot/sendMessage")
+        with mock.patch.dict(os.environ, self.ENTORNO), \
+                mock.patch("informe.telegram.requests.post", side_effect=caida):
+            with self.assertRaises(RuntimeError) as e:
+                telegram.enviar_texto("hola")
+        self.assertNotIn("SECRETO", str(e.exception))
+        self.assertIsNone(e.exception.__cause__)
+        raro = self.respuesta(401, {"ok": False, "error_code": 401,
+                                    "description": "Unauthorized for 123456:SECRETO-del-bot"})
+        with mock.patch.dict(os.environ, self.ENTORNO), mock.patch("informe.telegram.requests.post", return_value=raro):
+            with self.assertRaises(RuntimeError) as e:
+                telegram.enviar_texto("hola")
+        self.assertIn("401", str(e.exception))
+        self.assertNotIn("SECRETO", str(e.exception))
+
+    def test_enviar_archivo(self):
+        import os
+        from unittest import mock
+        from informe import telegram
+        with mock.patch.dict(os.environ, self.ENTORNO), \
+                mock.patch("informe.telegram.requests.post", return_value=self.respuesta()) as post:
+            telegram.enviar_archivo("<html>ñ</html>", "informe-2026-12-02.html", "x" * 2000)
+        self.assertTrue(post.call_args.args[0].endswith("/sendDocument"))
+        self.assertEqual(post.call_args.kwargs["data"], {"chat_id": "987654321", "caption": "x" * 1024})
+        self.assertEqual(post.call_args.kwargs["files"]["document"],
+                         ("informe-2026-12-02.html", "<html>ñ</html>".encode("utf-8"), "text/html"))
+
+    def test_enviar_todo_sigue_si_algo_falla(self):
+        from unittest import mock
+        from informe import telegram
+        with mock.patch("informe.telegram.enviar_texto", side_effect=[None, RuntimeError("Telegram respondió 500: x")]) as texto, \
+                mock.patch("informe.telegram.enviar_archivo") as archivo, \
+                mock.patch("informe.telegram.time.sleep") as pausa:
+            with self.assertRaises(RuntimeError) as e:
+                telegram.enviar_todo(["a", "b"], ("<html></html>", "i.html", "leyenda"))
+        self.assertEqual([c.args[0] for c in texto.call_args_list], ["a", "b"])
+        archivo.assert_called_once_with("<html></html>", "i.html", "leyenda")
+        self.assertEqual(pausa.call_count, 2)
+        self.assertIn("no salieron 1 de 3 envíos: mensaje 2 (Telegram respondió 500: x)", str(e.exception))
+
+    def test_ayuda_para_el_numero_de_chat(self):
+        import os
+        from unittest import mock
+        from informe import telegram
+        solo_token = {"TELEGRAM_TOKEN": "123456:SECRETO-del-bot", "TELEGRAM_CHAT_ID": ""}
+        novedades = self.respuesta(datos={"ok": True, "result": [
+            {"update_id": 1, "message": {"chat": {"id": 987654321, "first_name": "Ale", "type": "private"}}}]})
+        with mock.patch.dict(os.environ, solo_token), \
+                mock.patch("informe.telegram.requests.post", return_value=novedades) as post:
+            ayuda = telegram.ayuda_chat_id()
+        self.assertTrue(post.call_args.args[0].endswith("/getUpdates"))
+        self.assertIn("Ale → 987654321", ayuda)
+        vacio = self.respuesta(datos={"ok": True, "result": []})
+        with mock.patch.dict(os.environ, solo_token), mock.patch("informe.telegram.requests.post", return_value=vacio):
+            self.assertIn("Mandale un mensaje a tu bot", telegram.ayuda_chat_id())
+        with mock.patch.dict(os.environ, self.ENTORNO):
+            self.assertIsNone(telegram.ayuda_chat_id())
+        with mock.patch.dict(os.environ, {"TELEGRAM_TOKEN": "", "TELEGRAM_CHAT_ID": ""}):
+            self.assertIsNone(telegram.ayuda_chat_id())
+
+
+# v17: filtro de ediciones extranjeras y categorías locales más estrictas.
+# Titulares y links reales del informe del 4/12/2026, que se habían colado en las secciones locales.
+class TestOrigenDeLasNoticias(unittest.TestCase):
+    COLADAS = [
+        ("Qué leer esta semana: de los dragones a Sarmiento, todo empieza en la naturaleza",
+         "https://www.infobae.com/cultura/2026/12/04/que-leer-esta-semana-de-los-dragones-a-sarmiento/"),
+        ("Honduras: Finanzas advierte que congelamiento de tarifas eléctricas representa un costo de USD 445 millones",
+         "https://www.infobae.com/honduras/2026/12/04/honduras-finanzas-advierte/"),
+        ("Así avanza el Aerocable de El Salvador: instalan la primera estación del transporte aéreo urbano",
+         "https://www.infobae.com/el-salvador/2026/12/04/asi-avanza-el-aerocable/"),
+        ("ANDEG pide gradualidad en impuesto al carbono y alerta por posible presión sobre tarifas de energía",
+         "https://www.infobae.com/colombia/2026/12/04/andeg-pide-gradualidad/"),
+        ("Alerta para usuarios Galaxy: Samsung corrige fallo crítico en sus módems",
+         "https://www.infobae.com/tecno/2026/12/04/alerta-para-usuarios-galaxy/"),
+        ("Accidente de avioneta en Loreto: seis pasajeros fueron evacuados",
+         "https://www.infobae.com/peru/2026/12/04/accidente-de-avioneta-en-loreto/"),
+        ("Quién es Velia Rebeca Reyes, quien asume el poder temporal en Valle de Bravo",
+         "https://www.infobae.com/mexico/2026/12/04/quien-es-velia-rebeca-reyes/"),
+        ("El dengue se mantiene fuera de temporada en El Salvador y eleva la alerta sanitaria",
+         "https://www.infobae.com/el-salvador/2026/12/04/el-dengue-se-mantiene/"),
+        ("El Senado comenzó a tratar el acuerdo comercial con EE.UU. bajo críticas de la oposición",
+         "https://www.clarin.com/politica/senado-comenzo-tratar-acuerdo-comercial.html"),
+    ]
+    LOCALES = [
+        ("Paro en la línea Sarmiento: cómo funcionan los trenes hoy", "Transporte público"),
+        ("Aumenta el boleto de colectivo en el AMBA desde el lunes", "Transporte público"),
+        ("Alerta amarilla por tormentas en la Ciudad de Buenos Aires", "Clima y emergencias"),
+        ("Paro de residentes en hospitales porteños: atienden solo guardias", "Salud y hospitales"),
+        ("Corte total en la Avenida 9 de Julio por una manifestación", "Cortes y tránsito"),
+    ]
+
+    @staticmethod
+    def noticias(pares):
+        return [Noticia(id=i, titulo=t, bajada="", link=l, fuente="x", fecha=None) for i, (t, l) in enumerate(pares)]
+
+    def test_reconoce_ediciones_extranjeras(self):
+        from informe.fuentes.noticias import edicion_extranjera
+        self.assertTrue(edicion_extranjera("https://www.infobae.com/mexico/2026/12/04/nota/"))
+        self.assertTrue(edicion_extranjera("https://infobae.com/el-salvador/2026/12/04/nota/"))
+        self.assertFalse(edicion_extranjera("https://www.infobae.com/economia/2026/12/04/nota/"))
+        self.assertFalse(edicion_extranjera("https://www.infobae.com/america/agencias/2026/12/04/nota/"))
+        self.assertFalse(edicion_extranjera("https://www.clarin.com/mexico/nota.html"))  # solo Infobae
+        self.assertFalse(edicion_extranjera(""))
+
+    def test_leer_feed_descarta_ediciones_extranjeras(self):
+        from unittest import mock
+        from informe.fuentes import noticias
+        rss = ("<rss><channel>"
+               "<item><title>Nota de México</title><link>https://www.infobae.com/mexico/2026/12/04/a/</link></item>"
+               "<item><title>Nota argentina</title><link>https://www.infobae.com/sociedad/2026/12/04/b/</link></item>"
+               "</channel></rss>")
+        with mock.patch("informe.fuentes.noticias.red.get_texto", return_value=rss):
+            leidas = noticias.leer_feed("Infobae", "https://www.infobae.com/arc/outboundfeeds/rss/")
+        self.assertEqual([n["titulo"] for n in leidas], ["Nota argentina"])
+
+    def test_las_coladas_del_4_12_ya_no_entran(self):
+        from informe.fuentes import noticias
+        coladas = [n for n in self.noticias(self.COLADAS) if not noticias.edicion_extranjera(n.link)]
+        por_categoria = noticias.clasificar(coladas)
+        self.assertEqual({c: [n.titulo for n in ns] for c, ns in por_categoria.items() if ns}, {})
+
+    def test_las_noticias_locales_siguen_entrando(self):
+        from informe.fuentes import noticias
+        pares = [(t, f"https://www.infobae.com/sociedad/2026/12/04/{i}/") for i, (t, _) in enumerate(self.LOCALES)]
+        por_categoria = noticias.clasificar(self.noticias(pares))
+        for titulo, categoria in self.LOCALES:
+            self.assertIn(titulo, [n.titulo for n in por_categoria[categoria]], categoria)
+
+    def test_cartel_explica_el_429(self):
+        from informe import render
+        self.assertEqual(render.motivo("Error: HTTPError 429: 429 Client Error: Too Many Requests for url"),
+                         "la fuente frenó las consultas (demasiados pedidos seguidos)")
